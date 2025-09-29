@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Start Page</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <script
+        src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+        <style type="text/css">
+            div {
+                text-align: center
+            }
+            select {
+                width: 220px;
+            }
+        </style>
+        <script type="text/javascript">
+            $(function () {
+                $("#cdepa").load("UbigeoServlet?accion=DEPA", function () {
+                    prov();
+                });
+            })
+            function prov() {
+                $("#cprov").load("UbigeoServlet?accion=PROV&id=" + $("#depa").val(),
+                        function () {
+                            dist();
+                        });
+            }
+            function dist() {
+                $("#cdist").load("UbigeoServlet?accion=DIST&id=" + $("#prov").val());
+            }
+        </script>
+    </head>
+    <body>
+        <div id="cdepa"></div>
+        <div id="cprov"></div>
+        <div id="cdist"></div>
+    </body>
+</html>
